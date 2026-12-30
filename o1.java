@@ -1,30 +1,19 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.view.View
- *  android.view.View$OnClickListener
- *  android.widget.Button
- *  java.lang.Object
- *  java.lang.Runnable
- */
 package com.Admin.corsewasky;
 
 import android.view.View;
+import android.view.View.OnClickListener;
 import android.widget.Button;
-import com.Admin.corsewasky.AdminqActivity;
 
-class o1
-implements View.OnClickListener {
+class o1 implements OnClickListener {
     final /* synthetic */ AdminqActivity a;
     private final /* synthetic */ Button[] b;
     private final /* synthetic */ int c;
     private final /* synthetic */ Runnable d;
 
-    o1(AdminqActivity adminqActivity, Button[] arrbutton, int n2, Runnable runnable) {
+    o1(AdminqActivity adminqActivity, Button[] buttonArr, int i, Runnable runnable) {
         this.a = adminqActivity;
-        this.b = arrbutton;
-        this.c = n2;
+        this.b = buttonArr;
+        this.c = i;
         this.d = runnable;
     }
 
@@ -33,4 +22,3 @@ implements View.OnClickListener {
         this.d.run();
     }
 }
-

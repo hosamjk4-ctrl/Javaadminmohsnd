@@ -1,45 +1,28 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.app.Activity
- *  android.content.DialogInterface
- *  android.content.DialogInterface$OnClickListener
- *  android.net.Uri
- *  android.webkit.ValueCallback
- *  java.lang.Object
- *  java.lang.Runnable
- *  java.lang.String
- *  java.lang.StringBuilder
- */
 package com.Admin.corsewasky;
 
 import android.app.Activity;
 import android.content.DialogInterface;
+import android.content.DialogInterface.OnClickListener;
 import android.net.Uri;
-import android.webkit.ValueCallback;
-import com.Admin.corsewasky.m0;
-import com.Admin.corsewasky.o0;
+import defpackage.g;
 
-class n0
-implements DialogInterface.OnClickListener {
+class n0 implements OnClickListener {
     final /* synthetic */ o0 a;
     private final /* synthetic */ String b;
     private final /* synthetic */ Activity c;
     private final /* synthetic */ Runnable[] d;
 
-    n0(o0 o02, String string, Activity activity, Runnable[] arrrunnable) {
-        this.a = o02;
-        this.b = string;
+    n0(o0 o0Var, String str, Activity activity, Runnable[] runnableArr) {
+        this.a = o0Var;
+        this.b = str;
         this.c = activity;
-        this.d = arrrunnable;
+        this.d = runnableArr;
     }
 
-    public void onClick(DialogInterface dialogInterface, int n2) {
-        o0 o02 = this.a;
-        StringBuilder stringBuilder = new StringBuilder(g.a("NDcyRFc7aSJIVDAgI3JIMDoiRFYycjZFVzsxNRA="));
-        stringBuilder.append(Uri.encode((String)this.b));
-        o02.c(stringBuilder.toString(), new m0(this, this.c, this.d));
+    public void onClick(DialogInterface dialogInterface, int i) {
+        o0 o0Var = this.a;
+        StringBuilder stringBuilder = new StringBuilder("action=delete_pending&phones=");
+        stringBuilder.append(Uri.encode(this.b));
+        o0Var.c(stringBuilder.toString(), new m0(this, this.c, this.d));
     }
 }
-

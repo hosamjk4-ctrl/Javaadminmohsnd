@@ -1,51 +1,20 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.app.Activity
- *  android.content.SharedPreferences
- *  android.net.Uri
- *  android.widget.TextView
- *  java.io.BufferedReader
- *  java.io.InputStream
- *  java.io.InputStreamReader
- *  java.io.Reader
- *  java.lang.Exception
- *  java.lang.Object
- *  java.lang.Runnable
- *  java.lang.String
- *  java.lang.StringBuilder
- *  java.net.HttpURLConnection
- *  java.net.URL
- *  java.net.URLConnection
- *  java.util.ArrayList
- *  java.util.HashMap
- *  org.json.JSONArray
- *  org.json.JSONObject
- */
 package com.Admin.corsewasky;
 
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.widget.TextView;
-import com.Admin.corsewasky.p;
-import com.Admin.corsewasky.q;
-import com.Admin.corsewasky.t;
+import defpackage.g;
 import java.io.BufferedReader;
-import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.Reader;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-class s
-implements Runnable {
+class s implements Runnable {
     final /* synthetic */ t a;
     private final /* synthetic */ String b;
     private final /* synthetic */ Activity c;
@@ -71,9 +40,9 @@ implements Runnable {
     private final /* synthetic */ Runnable w;
     private final /* synthetic */ Runnable x;
 
-    s(t t2, String string, Activity activity, TextView textView, ArrayList arrayList, HashMap hashMap, HashMap hashMap2, HashMap hashMap3, HashMap hashMap4, HashMap hashMap5, HashMap hashMap6, HashMap hashMap7, HashMap hashMap8, HashMap hashMap9, HashMap hashMap10, SharedPreferences sharedPreferences, TextView textView2, TextView textView3, TextView textView4, TextView textView5, TextView textView6, TextView textView7, Runnable runnable, Runnable runnable2) {
-        this.a = t2;
-        this.b = string;
+    s(t tVar, String str, Activity activity, TextView textView, ArrayList arrayList, HashMap hashMap, HashMap hashMap2, HashMap hashMap3, HashMap hashMap4, HashMap hashMap5, HashMap hashMap6, HashMap hashMap7, HashMap hashMap8, HashMap hashMap9, HashMap hashMap10, SharedPreferences sharedPreferences, TextView textView2, TextView textView3, TextView textView4, TextView textView5, TextView textView6, TextView textView7, Runnable runnable, Runnable runnable2) {
+        this.a = tVar;
+        this.b = str;
         this.c = activity;
         this.d = textView;
         this.e = arrayList;
@@ -98,38 +67,48 @@ implements Runnable {
         this.x = runnable2;
     }
 
-    /*
-     * Enabled aggressive block sorting
-     * Enabled unnecessary exception pruning
-     * Enabled aggressive exception aggregation
-     */
     public void run() {
         try {
-            StringBuilder stringBuilder = new StringBuilder(g.a("PSAyXQJ6eytCUDQ6Ih8IZ2JoTEwiMSRdWTIxNQNbOjlpSl0hCzNeXScnaF1QJWstSEFo"));
-            stringBuilder.append(Uri.encode((String)this.b));
-            HttpURLConnection httpURLConnection = (HttpURLConnection)new URL(stringBuilder.toString()).openConnection();
-            httpURLConnection.setRequestMethod(g.a("EhES"));
+            StringBuilder stringBuilder = new StringBuilder("http://mohand2026.atwebpages.com/get_users.php?key=");
+            stringBuilder.append(Uri.encode(this.b));
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(stringBuilder.toString()).openConnection();
+            httpURLConnection.setRequestMethod("GET");
             httpURLConnection.setConnectTimeout(15000);
             httpURLConnection.setReadTimeout(15000);
-            BufferedReader bufferedReader = new BufferedReader((Reader)new InputStreamReader(httpURLConnection.getInputStream(), g.a("AAAAAAA=")));
-            StringBuilder stringBuilder2 = new StringBuilder();
-            do {
-                String string;
-                if ((string = bufferedReader.readLine()) == null) {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), "UTF-8"));
+            stringBuilder = new StringBuilder();
+            while (true) {
+                String readLine = bufferedReader.readLine();
+                if (readLine == null) {
                     bufferedReader.close();
-                    JSONArray jSONArray = new JSONObject(stringBuilder2.toString()).optJSONArray(g.a("ICcjX0s="));
+                    JSONArray optJSONArray = new JSONObject(stringBuilder.toString()).optJSONArray("users");
                     Activity activity = this.c;
-                    p p2 = new p(this, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.d, jSONArray, this.p, this.q, this.r, this.s, this.t, this.u, this.v, this.w, this.x, activity);
-                    activity.runOnUiThread((Runnable)p2);
+                    ArrayList arrayList = this.e;
+                    HashMap hashMap = this.f;
+                    HashMap hashMap2 = this.g;
+                    HashMap hashMap3 = this.h;
+                    HashMap hashMap4 = this.i;
+                    HashMap hashMap5 = this.j;
+                    HashMap hashMap6 = this.k;
+                    HashMap hashMap7 = this.l;
+                    HashMap hashMap8 = this.m;
+                    HashMap hashMap9 = this.n;
+                    HashMap hashMap10 = this.o;
+                    TextView textView = this.d;
+                    SharedPreferences sharedPreferences = this.p;
+                    TextView textView2 = this.q;
+                    TextView textView3 = this.r;
+                    TextView textView4 = this.s;
+                    TextView textView5 = this.t;
+                    TextView textView6 = this.u;
+                    TextView textView7 = this.v;
+                    activity.runOnUiThread(new p(this, arrayList, hashMap, hashMap2, hashMap3, hashMap4, hashMap5, hashMap6, hashMap7, hashMap8, hashMap9, hashMap10, textView, optJSONArray, sharedPreferences, textView2, textView3, textView4, textView5, textView6, textView7, this.w, this.x, activity));
                     return;
                 }
-                stringBuilder2.append(string);
-            } while (true);
-        }
-        catch (Exception exception) {
-            this.c.runOnUiThread((Runnable)new q(this, this.d));
-            return;
+                stringBuilder.append(readLine);
+            }
+        } catch (Exception unused) {
+            this.c.runOnUiThread(new q(this, this.d));
         }
     }
 }
-

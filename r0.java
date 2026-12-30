@@ -1,36 +1,21 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.content.DialogInterface
- *  android.content.DialogInterface$OnClickListener
- *  android.webkit.ValueCallback
- *  java.lang.Object
- *  java.lang.Runnable
- *  java.lang.String
- */
 package com.Admin.corsewasky;
 
 import android.content.DialogInterface;
-import android.webkit.ValueCallback;
-import com.Admin.corsewasky.o0;
-import com.Admin.corsewasky.q0;
-import com.Admin.corsewasky.s0;
+import android.content.DialogInterface.OnClickListener;
+import defpackage.g;
 
-class r0
-implements DialogInterface.OnClickListener {
+class r0 implements OnClickListener {
     final /* synthetic */ s0 a;
     private final /* synthetic */ o0 b;
     private final /* synthetic */ Runnable c;
 
-    r0(s0 s02, o0 o02, Runnable runnable) {
-        this.a = s02;
-        this.b = o02;
+    r0(s0 s0Var, o0 o0Var, Runnable runnable) {
+        this.a = s0Var;
+        this.b = o0Var;
         this.c = runnable;
     }
 
-    public void onClick(DialogInterface dialogInterface, int n2) {
-        this.b.c(g.a("NDcyRFc7aSVBXTQmGUxbIT0wREws"), new q0(this, this.c));
+    public void onClick(DialogInterface dialogInterface, int i) {
+        this.b.c("action=clear_activity", new q0(this, this.c));
     }
 }
-

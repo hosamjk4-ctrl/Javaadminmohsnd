@@ -1,31 +1,20 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.content.DialogInterface
- *  android.content.DialogInterface$OnClickListener
- *  java.lang.Object
- *  java.lang.String
- */
 package com.Admin.corsewasky;
 
 import android.content.DialogInterface;
-import com.Admin.corsewasky.k0;
+import android.content.DialogInterface.OnClickListener;
 
-class i0
-implements DialogInterface.OnClickListener {
+class i0 implements OnClickListener {
     final /* synthetic */ k0 a;
     private final /* synthetic */ String b;
     private final /* synthetic */ String[] c;
 
-    i0(k0 k02, String string, String[] arrstring) {
-        this.a = k02;
-        this.b = string;
-        this.c = arrstring;
+    i0(k0 k0Var, String str, String[] strArr) {
+        this.a = k0Var;
+        this.b = str;
+        this.c = strArr;
     }
 
-    public void onClick(DialogInterface dialogInterface, int n2) {
-        k0.a(this.a).b(this.b, this.c[n2]);
+    public void onClick(DialogInterface dialogInterface, int i) {
+        this.a.a.b(this.b, this.c[i]);
     }
 }
-

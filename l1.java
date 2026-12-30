@@ -1,30 +1,12 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.app.Activity
- *  android.app.AlertDialog
- *  android.app.AlertDialog$Builder
- *  android.content.Context
- *  android.content.DialogInterface
- *  android.content.DialogInterface$OnClickListener
- *  android.view.View
- *  android.view.View$OnClickListener
- *  java.lang.CharSequence
- *  java.lang.Object
- */
 package com.Admin.corsewasky;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.Context;
-import android.content.DialogInterface;
+import android.app.AlertDialog.Builder;
 import android.view.View;
-import com.Admin.corsewasky.AdminqActivity;
-import com.Admin.corsewasky.k1;
+import android.view.View.OnClickListener;
+import defpackage.g;
 
-class l1
-implements View.OnClickListener {
+class l1 implements OnClickListener {
     final /* synthetic */ AdminqActivity a;
     private final /* synthetic */ Activity b;
 
@@ -34,7 +16,6 @@ implements View.OnClickListener {
     }
 
     public void onClick(View view) {
-        new AlertDialog.Builder((Context)this.b).setMessage((CharSequence)g.a("jf6enuD5jcz0vHWM4fS8jfqenOHdjOoN4dCNwA3h0Y3O9ZWN/Wb1n4zQnofg+I3F9L2Nyw==")).setPositiveButton((CharSequence)g.a("jfqenOHdjOo="), (DialogInterface.OnClickListener)new k1(this, this.b)).setNegativeButton((CharSequence)g.a("jfGfqeDvjOH1mQ=="), null).show();
+        new Builder(this.b).setMessage("تسجيل الخروج من لوحة التحكم؟").setPositiveButton("خروج", new k1(this, this.b)).setNegativeButton("إلغاء", null).show();
     }
 }
-

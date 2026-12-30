@@ -1,19 +1,9 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.view.View
- *  android.view.View$OnClickListener
- *  java.lang.Object
- *  java.lang.Runnable
- */
 package com.Admin.corsewasky;
 
 import android.view.View;
-import com.Admin.corsewasky.AdminqActivity;
+import android.view.View.OnClickListener;
 
-class p1
-implements View.OnClickListener {
+class p1 implements OnClickListener {
     final /* synthetic */ AdminqActivity a;
     private final /* synthetic */ Runnable b;
 
@@ -26,4 +16,3 @@ implements View.OnClickListener {
         this.b.run();
     }
 }
-

@@ -1,20 +1,10 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.app.Application
- *  android.content.Context
- *  java.lang.Thread
- *  java.lang.Thread$UncaughtExceptionHandler
- */
 package com.Admin.corsewasky;
 
 import android.app.Application;
 import android.content.Context;
-import com.Admin.corsewasky.u1;
+import defpackage.f;
 
-public class SketchApplication
-extends Application {
+public class SketchApplication extends Application {
     private static Context a;
 
     public static Context a() {
@@ -22,10 +12,9 @@ extends Application {
     }
 
     public void onCreate() {
-        a = this.getApplicationContext();
-        Thread.setDefaultUncaughtExceptionHandler((Thread.UncaughtExceptionHandler)new u1(this));
+        a = getApplicationContext();
+        Thread.setDefaultUncaughtExceptionHandler(new u1(this));
         f.d();
         super.onCreate();
     }
 }
-

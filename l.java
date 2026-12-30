@@ -1,24 +1,10 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.app.Activity
- *  java.lang.Object
- *  java.lang.Runnable
- *  java.lang.String
- *  java.lang.StringBuilder
- *  java.lang.Thread
- *  java.util.HashMap
- */
 package com.Admin.corsewasky;
 
 import android.app.Activity;
-import com.Admin.corsewasky.AdminqActivity;
-import com.Admin.corsewasky.k;
+import defpackage.g;
 import java.util.HashMap;
 
-class l
-implements Runnable {
+class l implements Runnable {
     final /* synthetic */ AdminqActivity a;
     private final /* synthetic */ String[] b;
     private final /* synthetic */ String[] c;
@@ -34,47 +20,45 @@ implements Runnable {
     private final /* synthetic */ Activity m;
     private final /* synthetic */ Runnable[] n;
 
-    l(AdminqActivity adminqActivity, String[] arrstring, String[] arrstring2, String[] arrstring3, long[] arrl, boolean[] arrbl, String[] arrstring4, String[] arrstring5, HashMap hashMap, HashMap hashMap2, String string, String string2, Activity activity, Runnable[] arrrunnable) {
+    l(AdminqActivity adminqActivity, String[] strArr, String[] strArr2, String[] strArr3, long[] jArr, boolean[] zArr, String[] strArr4, String[] strArr5, HashMap hashMap, HashMap hashMap2, String str, String str2, Activity activity, Runnable[] runnableArr) {
         this.a = adminqActivity;
-        this.b = arrstring;
-        this.c = arrstring2;
-        this.d = arrstring3;
-        this.e = arrl;
-        this.f = arrbl;
-        this.g = arrstring4;
-        this.h = arrstring5;
+        this.b = strArr;
+        this.c = strArr2;
+        this.d = strArr3;
+        this.e = jArr;
+        this.f = zArr;
+        this.g = strArr4;
+        this.h = strArr5;
         this.i = hashMap;
         this.j = hashMap2;
-        this.k = string;
-        this.l = string2;
+        this.k = str;
+        this.l = str2;
         this.m = activity;
-        this.n = arrrunnable;
+        this.n = runnableArr;
     }
 
-    /*
-     * Enabled aggressive block sorting
-     */
     public void run() {
-        String string;
-        String string2 = this.b[0];
-        String string3 = this.c[0];
-        String string4 = this.d[0];
-        long l2 = this.e[0];
-        boolean bl = this.f[0];
-        String string5 = this.g[0];
-        String string6 = this.h[0];
-        if (this.i.containsKey((Object)string2)) {
-            string = (String)this.i.get((Object)string2);
+        String str;
+        Object obj = this.b[0];
+        String str2 = this.c[0];
+        String str3 = this.d[0];
+        long j = this.e[0];
+        boolean z = this.f[0];
+        String str4 = this.g[0];
+        String str5 = this.h[0];
+        if (this.i.containsKey(obj)) {
+            str = (String) this.i.get(obj);
         } else {
-            StringBuilder stringBuilder = new StringBuilder(g.a("jNGenuD/jOj1l4zRZg=="));
-            stringBuilder.append(string2);
-            string = stringBuilder.toString();
+            StringBuilder stringBuilder = new StringBuilder("مستخدم ");
+            stringBuilder.append(obj);
+            str = stringBuilder.toString();
         }
-        String string7 = string;
-        String string8 = this.j.containsKey((Object)string2) ? (String)this.j.get((Object)string2) : g.a("Fi0kSEp1ByNOTSc9MlQ=");
-        String string9 = string8;
-        Thread thread = new Thread((Runnable)new k(this, this.k, string2, string7, string9, string3, string4, l2, bl, this.l, string6, string5, this.m, this.n));
-        thread.start();
+        String str6 = str;
+        if (this.j.containsKey(obj)) {
+            str = (String) this.j.get(obj);
+        } else {
+            str = "Cyber Security";
+        }
+        new Thread(new k(this, this.k, obj, str6, str, str2, str3, j, z, this.l, str5, str4, this.m, this.n)).start();
     }
 }
-

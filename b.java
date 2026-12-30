@@ -1,22 +1,10 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.view.MotionEvent
- *  android.view.View
- *  android.view.View$OnTouchListener
- *  android.view.ViewParent
- *  java.lang.Object
- */
 package com.Admin.corsewasky;
 
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewParent;
-import com.Admin.corsewasky.AdminqActivity;
+import android.view.View.OnTouchListener;
 
-class b
-implements View.OnTouchListener {
+class b implements OnTouchListener {
     final /* synthetic */ AdminqActivity a;
 
     b(AdminqActivity adminqActivity) {
@@ -28,4 +16,3 @@ implements View.OnTouchListener {
         return false;
     }
 }
-

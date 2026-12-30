@@ -1,76 +1,51 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.app.Activity
- *  android.content.Context
- *  android.view.View
- *  android.view.View$OnClickListener
- *  android.widget.Toast
- *  java.lang.CharSequence
- *  java.lang.Integer
- *  java.lang.Object
- *  java.lang.String
- *  java.lang.StringBuilder
- *  java.util.ArrayList
- *  java.util.HashMap
- */
 package com.Admin.corsewasky;
 
 import android.app.Activity;
-import android.content.Context;
 import android.view.View;
+import android.view.View.OnClickListener;
 import android.widget.Toast;
-import com.Admin.corsewasky.AdminqActivity;
-import com.Admin.corsewasky.o0;
+import defpackage.g;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-class u0
-implements View.OnClickListener {
+class u0 implements OnClickListener {
     final /* synthetic */ AdminqActivity a;
     private final /* synthetic */ ArrayList b;
     private final /* synthetic */ HashMap c;
     private final /* synthetic */ Activity d;
     private final /* synthetic */ o0 e;
 
-    u0(AdminqActivity adminqActivity, ArrayList arrayList, HashMap hashMap, Activity activity, o0 o02) {
+    u0(AdminqActivity adminqActivity, ArrayList arrayList, HashMap hashMap, Activity activity, o0 o0Var) {
         this.a = adminqActivity;
         this.b = arrayList;
         this.c = hashMap;
         this.d = activity;
-        this.e = o02;
+        this.e = o0Var;
     }
 
     public void onClick(View view) {
         StringBuilder stringBuilder = new StringBuilder();
-        int n2 = 0;
-        int n3 = 0;
-        do {
-            if (n2 >= this.b.size()) {
-                if (n3 == 0) {
-                    Toast.makeText((Context)this.d, (CharSequence)g.a("jNGfrOHfjPIN4PiM6Q3h1I3MDeDyjcL1n4zSnofg7Yzh9Yk="), (int)0).show();
-                    return;
+        int i = 0;
+        for (int i2 = 0; i2 < this.b.size(); i2++) {
+            Integer num = (Integer) this.c.get(this.b.get(i2));
+            if (!(num == null || (num.intValue() & 1) == 0)) {
+                int i3 = i + 1;
+                if (i > 0) {
+                    stringBuilder.append(",");
                 }
-                o0 o02 = this.e;
-                String string = stringBuilder.toString();
-                StringBuilder stringBuilder2 = new StringBuilder(g.a("jNGenuD4dJ+u4dF0norh0Y3D9L6N/p6V4OSNzPS+dXw="));
-                stringBuilder2.append(n3);
-                stringBuilder2.append(g.a("fIzZDeHSjOz0vI3zn6/h343B9L11jcf0snWM4fS8jNGegODljc70uY3znocWX16fqeHQjPX1lXWNzvWfjfmeghiN/J6eAnWM6fSwjedm9YGM0J+n4dJ0npvg74zx9ZF1jPH0sIzen6ng/Ho="));
-                o02.a(string, stringBuilder2.toString());
-                return;
+                stringBuilder.append((String) this.b.get(i2));
+                i = i3;
             }
-            Integer n4 = (Integer)this.c.get(this.b.get(n2));
-            if (n4 != null && (1 & n4) != 0) {
-                int n5 = n3 + 1;
-                if (n3 > 0) {
-                    stringBuilder.append(g.a("eQ=="));
-                }
-                stringBuilder.append((String)this.b.get(n2));
-                n3 = n5;
-            }
-            ++n2;
-        } while (true);
+        }
+        if (i == 0) {
+            Toast.makeText(this.d, "مفيش حد في الانتظار", 0).show();
+            return;
+        }
+        o0 o0Var = this.e;
+        String stringBuilder2 = stringBuilder.toString();
+        StringBuilder stringBuilder3 = new StringBuilder("مسح كل المنتظرين (");
+        stringBuilder3.append(i);
+        stringBuilder3.append(")؟ هتلاقيهم في المحذوفات.\n\nلمسح واحد بس: دوس عليه ضغطة طويلة.");
+        o0Var.a(stringBuilder2, stringBuilder3.toString());
     }
 }
-

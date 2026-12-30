@@ -1,24 +1,14 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.view.MotionEvent
- *  android.view.View
- *  android.view.View$OnTouchListener
- *  java.lang.Object
- */
 package com.Admin.corsewasky;
 
 import android.view.MotionEvent;
 import android.view.View;
-import com.Admin.corsewasky.f0;
+import android.view.View.OnTouchListener;
 
-class d0
-implements View.OnTouchListener {
+class d0 implements OnTouchListener {
     final /* synthetic */ f0 a;
 
-    d0(f0 f02) {
-        this.a = f02;
+    d0(f0 f0Var) {
+        this.a = f0Var;
     }
 
     public boolean onTouch(View view, MotionEvent motionEvent) {
@@ -30,4 +20,3 @@ implements View.OnTouchListener {
         return false;
     }
 }
-

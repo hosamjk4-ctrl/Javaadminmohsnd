@@ -1,61 +1,67 @@
-/*
- * Decompiled with CFR 0.0.
- * 
- * Could not load the following classes:
- *  android.app.Activity
- *  android.widget.LinearLayout
- *  java.lang.Object
- *  java.lang.Runnable
- *  java.lang.String
- */
 package com.Admin.corsewasky;
 
 import android.app.Activity;
+import android.net.Uri;
 import android.widget.LinearLayout;
-import com.Admin.corsewasky.e;
-import com.Admin.corsewasky.f0;
+import defpackage.g;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-class d
-implements Runnable {
+class d implements Runnable {
     final /* synthetic */ e a;
     private final /* synthetic */ String b;
     private final /* synthetic */ Activity c;
     private final /* synthetic */ LinearLayout d;
     private final /* synthetic */ f0 e;
 
-    d(e e2, String string, Activity activity, LinearLayout linearLayout, f0 f02) {
-        this.a = e2;
-        this.b = string;
+    d(e eVar, String str, Activity activity, LinearLayout linearLayout, f0 f0Var) {
+        this.a = eVar;
+        this.b = str;
         this.c = activity;
         this.d = linearLayout;
-        this.e = f02;
+        this.e = f0Var;
     }
 
-    /*
-     * Exception decompiling
-     */
     public void run() {
-        // This method has failed to decompile.  When submitting a bug report, please provide this stack trace, and (if you hold appropriate legal rights) the relevant class file.
-        // org.benf.cfr.reader.util.ConfusedCFRException: Invalid stack depths @ lbl132.1 : ALOAD_1 : trying to set 1 previously set to 0
-        // org.benf.cfr.reader.b.a.a.g.a(Op02WithProcessedDataAndRefs.java:203)
-        // org.benf.cfr.reader.b.a.a.g.a(Op02WithProcessedDataAndRefs.java:1489)
-        // org.benf.cfr.reader.b.f.a(CodeAnalyser.java:308)
-        // org.benf.cfr.reader.b.f.a(CodeAnalyser.java:182)
-        // org.benf.cfr.reader.b.f.a(CodeAnalyser.java:127)
-        // org.benf.cfr.reader.entities.attributes.f.c(AttributeCode.java:96)
-        // org.benf.cfr.reader.entities.g.p(Method.java:396)
-        // org.benf.cfr.reader.entities.d.e(ClassFile.java:890)
-        // org.benf.cfr.reader.entities.d.b(ClassFile.java:792)
-        // org.benf.cfr.reader.b.a(Driver.java:128)
-        // org.benf.cfr.reader.a.a(CfrDriverImpl.java:63)
-        // com.njlabs.showjava.decompilers.JavaExtractionWorker.decompileWithCFR(JavaExtractionWorker.kt:61)
-        // com.njlabs.showjava.decompilers.JavaExtractionWorker.doWork(JavaExtractionWorker.kt:130)
-        // com.njlabs.showjava.decompilers.BaseDecompiler.withAttempt(BaseDecompiler.kt:108)
-        // com.njlabs.showjava.workers.DecompilerWorker$b.run(DecompilerWorker.kt:118)
-        // java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
-        // java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
-        // java.lang.Thread.run(Thread.java:1571)
-        throw new IllegalStateException("Decompilation failed");
+        String str = "UTF-8";
+        String a = "تعذر تحميل الأنشطة";
+        JSONArray jSONArray = null;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("http://mohand2026.atwebpages.com/app.php").openConnection();
+            httpURLConnection.setRequestMethod("POST");
+            httpURLConnection.setDoOutput(true);
+            httpURLConnection.setConnectTimeout(15000);
+            httpURLConnection.setReadTimeout(15000);
+            OutputStream outputStream = httpURLConnection.getOutputStream();
+            StringBuilder stringBuilder = new StringBuilder("action=activity&key=");
+            stringBuilder.append(Uri.encode(this.b));
+            outputStream.write(stringBuilder.toString().getBytes(str));
+            outputStream.close();
+            int responseCode = httpURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), str));
+                StringBuilder stringBuilder2 = new StringBuilder();
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    stringBuilder2.append(readLine);
+                }
+                bufferedReader.close();
+                jSONArray = new JSONObject(stringBuilder2.toString()).optJSONArray("items");
+            } else if (responseCode == 403) {
+                a = "مفتاح الأدمن غلط";
+            } else if (responseCode == 429) {
+                a = "المفتاح اتقفل ساعة بسبب محاولات غلط";
+            }
+        } catch (Exception unused) {
+        }
+        this.c.runOnUiThread(new c(this, this.d, jSONArray, this.e, a));
     }
 }
-
